@@ -22,7 +22,7 @@
   --amber:#d97706;
   --gold:#f5c542;
   --gold-dark:#b8861a;
-  --cw:88px;
+  --cw:76px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
@@ -89,117 +89,112 @@ button:disabled{opacity:.38;cursor:not-allowed}
 #sbtn{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:60;width:40px;height:40px;border-radius:50%;background:#1f2937;border:2px solid var(--gold);font-size:18px;padding:0;box-shadow:0 3px 10px #0008;display:none}
 body.pre #sbtn{display:flex}
 
-/* ===== MESA PRINCIPAL (6 CARTAS EN MANO + 2 DE APUESTA) ===== */
+/* ===== MESA PRINCIPAL (CARTAS PROPORCIONADAS SIN RECORTES + APUESTA DORADA ×2) ===== */
 .gm{
-  --lw:clamp(185px,26vw,260px);
-  --cw:min(98px,calc((100vw - var(--lw) - 48px - (var(--n,6) - 1)*6px)/var(--n,6)),calc((100dvh - 30px)/4.15));
+  --lw:clamp(178px,24vw,240px);
+  --cw:min(78px,calc((100vw - var(--lw) - 72px - (var(--n,6) - 1)*6px)/var(--n,6)),calc((100dvh - 48px)/4.45));
   height:100%;
   display:grid;
   grid-template-columns:var(--lw) minmax(0,1fr);
   gap:8px;
 }
 
-.lc{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-height:0;font-size:clamp(11.5px,2.7dvh,14.5px)}
+.lc{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-height:0;font-size:clamp(11px,2.5dvh,14px)}
 .pn{background:var(--panel);border:1.5px solid var(--border);border-radius:10px;padding:.35em .5em;text-align:center;min-width:0}
 .pn small{display:block;color:var(--ink-muted);font-size:.72em;text-transform:uppercase;letter-spacing:.35px}
-.pn b{display:block;font-size:1.25em;line-height:1.12}
+.pn b{display:block;font-size:1.22em;line-height:1.12}
 
 .blind{padding:0;overflow:hidden;border-color:rgba(96,165,250,.45)}
 .blind .bh{background:linear-gradient(90deg,#2563eb,#3b82f6);font-weight:800;padding:.28em .4em;font-size:.86em;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center}
 .blind.boss{border-color:rgba(248,113,113,.7)}.blind.boss .bh{background:linear-gradient(90deg,#b91c1c,#ef4444)}
 .blind .bb{padding:.35em .5em}
-.ob{display:flex;justify-content:space-around;gap:6px}.ob b{font-size:1.38em}
+.ob{display:flex;justify-content:space-around;gap:6px}.ob b{font-size:1.34em}
 .bossr{font-size:.78em;color:#fecaca;background:#7f1d1d99;border-radius:6px;padding:2px 6px;margin-top:4px;line-height:1.15}
 
 .bar{height:8px;background:#0009;border-radius:99px;overflow:hidden;margin-top:5px;position:relative;border:1px solid #ffffff22}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .35s ease}
 .bar i.ghost{position:absolute;top:0;background:repeating-linear-gradient(45deg,#fffc,#fffc 4px,#fff5 4px,#fff5 8px)}
 
-.hpn{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.4em .35em;background:rgba(4,16,12,.92);border-color:rgba(245,197,66,.35)}
-.hname{font-size:clamp(14px,3.5dvh,21px);font-weight:800;letter-spacing:.4px;text-shadow:0 2px 4px #000;line-height:1.15}
+.hpn{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.38em .35em;background:rgba(4,16,12,.92);border-color:rgba(245,197,66,.35)}
+.hname{font-size:clamp(13px,3.2dvh,19px);font-weight:800;letter-spacing:.4px;text-shadow:0 2px 4px #000;line-height:1.15}
 .strip{display:flex;gap:4px;justify-content:center;align-items:center;margin-top:4px;width:100%}
 .sb{flex:1;display:inline-flex;flex-direction:column;border-radius:7px;padding:3px 3px;font-size:8.5px;font-weight:800;letter-spacing:.4px;background:#000a;min-width:0;line-height:1.05}
-.sb b{font-size:clamp(14px,3.3dvh,20px);letter-spacing:0}
+.sb b{font-size:clamp(13px,3dvh,18px);letter-spacing:0}
 .sb.chips{border:1.5px solid #60a5fa}.sb.mult{border:1.5px solid #f87171}.sb.gold{border:1.5px solid var(--gold)}
 
 .st6{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.st6 .pn{padding:.26em .2em}.st6 b{font-size:1.12em}
+.st6 .pn{padding:.25em .2em}.st6 b{font-size:1.08em}
 
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.acts button{padding:.55em .3em;font-size:1em}
+.acts button{padding:.52em .3em;font-size:.98em}
 .acts3{display:grid;grid-template-columns:1fr 1fr auto;gap:4px}
-.acts3 button{padding:.45em .4em;font-size:.82em}
-.mbtn{background:#1e293b;border:1px solid var(--border);padding:.45em .65em !important}
+.acts3 button{padding:.44em .35em;font-size:.8em}
+.mbtn{background:#1e293b;border:1px solid var(--border);padding:.44em .6em !important}
 
 /* Mesa de juego */
-.table{display:flex;flex-direction:column;justify-content:space-between;min-height:0;background:radial-gradient(ellipse at center,#186146 0%,#0c3526 100%);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:6px 10px;gap:4px;overflow:hidden;box-shadow:inset 0 0 36px #0006}
-.jrow{display:flex;gap:6px;justify-content:center;align-items:stretch;min-height:48px;padding-top:9px}
-.joker{background:linear-gradient(160deg,#4c3575,#2e1f4d);border:1.5px solid #a78bfa;border-radius:9px;padding:4px 6px;width:calc(var(--cw)*1.42);max-width:136px;flex:0 1 auto;font-size:clamp(10px,2.1dvh,12px);text-align:center;position:relative;box-shadow:0 3px 6px #0006;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.table{display:flex;flex-direction:column;justify-content:space-between;min-height:0;background:radial-gradient(ellipse at center,#186146 0%,#0c3526 100%);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:6px 8px;gap:4px;overflow:hidden;box-shadow:inset 0 0 36px #0006}
+.jrow{display:flex;gap:6px;justify-content:center;align-items:stretch;min-height:44px;padding-top:8px}
+.joker{background:linear-gradient(160deg,#4c3575,#2e1f4d);border:1.5px solid #a78bfa;border-radius:9px;padding:4px 6px;width:calc(var(--cw)*1.48);max-width:136px;flex:0 1 auto;font-size:clamp(9.5px,2dvh,11.5px);text-align:center;position:relative;box-shadow:0 3px 6px #0006;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
 .joker b{display:block;font-size:1.05em;color:#f3e8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.joker .jtag{display:inline-block;margin:2px auto 0;padding:1px 6px;border-radius:99px;background:#0006;color:var(--gold);font-weight:800;font-size:.9em}
+.joker .jtag{display:inline-block;margin:2px auto 0;padding:1px 6px;border-radius:99px;background:#0006;color:var(--gold);font-weight:800;font-size:.88em}
 .jb{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1208;font-weight:900;border-radius:99px;padding:1px 8px;font-size:10px;white-space:nowrap;animation:bob 1s ease-in-out infinite;box-shadow:0 2px 4px #0008;z-index:2}
 
-/* Zona central unificada: jugada + 2 cartas de apuesta */
-.mrow{display:flex;align-items:center;justify-content:center;gap:12px;min-height:calc(var(--cw)*1.42);flex:1}
-.prow{display:flex;gap:6px;justify-content:center;align-items:center}
-.xrow{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;background:#0004;border-radius:10px;border:1px dashed #ffffff33}
-.xrow:empty{display:none}
-.xrow .xcards{display:flex;gap:5px}
-.xrow small{font-size:9px;color:var(--gold);font-weight:800;letter-spacing:.3px;text-transform:uppercase}
-.xrow .card.back{width:calc(var(--cw)*.72);height:calc(var(--cw)*1.02)}
+/* Zona central: jugada + ficha de Apuesta Dorada (sin cartas boca abajo que reponen) */
+.mrow{display:flex;align-items:center;justify-content:center;gap:12px;min-height:calc(var(--cw)*1.38);flex:1;padding:0 6px}
+.prow{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap}
+.betbox{display:flex;flex-direction:column;align-items:center;gap:3px;background:#0006;border:1.5px solid rgba(245,197,66,.4);border-radius:10px;padding:6px 9px;min-width:106px}
+.betbox small{font-size:9px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
+.betbtn{background:linear-gradient(180deg,#fbbf24,#d97706);color:#1a1208;font-size:11.5px;font-weight:900;padding:5px 9px;border-radius:8px;box-shadow:0 2px 0 #78350f;width:100%}
+.betbtn.armed{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 2px 0 #4c1d95}
 
-.hrow{display:flex;gap:6px;justify-content:center;align-items:flex-end;padding-top:calc(var(--cw)*.18);min-height:calc(var(--cw)*1.6)}
+.hrow{display:flex;gap:5px;justify-content:center;align-items:flex-end;padding-top:calc(var(--cw)*.18);min-height:calc(var(--cw)*1.55);max-width:100%;padding-inline:4px}
 
 /* Cartas */
-.card{width:var(--cw);height:calc(var(--cw)*1.42);background:linear-gradient(180deg,#ffffff,#f3f4f6);color:#111827;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--cw)*.33);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease;user-select:none;box-shadow:0 3px 8px #0007;position:relative;overflow:hidden;flex:0 0 auto;border:1px solid #d1d5db}
+.card{width:var(--cw);height:calc(var(--cw)*1.4);background:linear-gradient(180deg,#ffffff,#f3f4f6);color:#111827;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--cw)*.32);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease;user-select:none;box-shadow:0 3px 7px #0007;position:relative;overflow:hidden;flex:0 0 auto;border:1px solid #d1d5db}
 .card.r{color:#dc2626}
 body.cb .card.s0{color:#0f172a}
 body.cb .card.s1{color:#dc2626}
 body.cb .card.s2{color:#d97706}
 body.cb .card.s3{color:#1d4ed8}
 
-.card .cr{position:absolute;top:3px;left:5px;font-size:clamp(10px,calc(var(--cw)*.18),14px);line-height:1}
-.card span{font-size:calc(var(--cw)*.44);line-height:1}
-.card.sel{transform:translateY(calc(var(--cw)*-.16));outline:3px solid var(--gold);box-shadow:0 8px 14px #000a}
+.card .cr{position:absolute;top:2px;left:4px;font-size:clamp(9px,calc(var(--cw)*.18),13px);line-height:1}
+.card span{font-size:calc(var(--cw)*.42);line-height:1}
+.card.sel{transform:translateY(calc(var(--cw)*-.15));outline:3px solid var(--gold);box-shadow:0 8px 14px #000a}
 .card.played{cursor:default;animation:pop .35s ease}
-@keyframes pop{from{transform:scale(1.22)}to{transform:scale(1)}}
-.cv{position:absolute;bottom:3px;font-size:clamp(9px,calc(var(--cw)*.145),12px);font-weight:900;font-style:normal;line-height:1;background:#ffffffe6;padding:1px 4px;border-radius:4px}
-.cv.l{left:3px;color:#1d4ed8}.cv.m{right:3px;color:#b91c1c}
+@keyframes pop{from{transform:scale(1.2)}to{transform:scale(1)}}
+.cv{position:absolute;bottom:2px;font-size:clamp(8.5px,calc(var(--cw)*.145),11.5px);font-weight:900;font-style:normal;line-height:1;background:#ffffffe6;padding:1px 3px;border-radius:4px}
+.cv.l{left:2px;color:#1d4ed8}.cv.m{right:2px;color:#b91c1c}
 .card.sc{box-shadow:0 0 12px #f5c542,0 7px 12px #0009}
 .card.ns{outline-color:#94a3b8;opacity:.55;filter:grayscale(.75)}.card.ns .cv{visibility:hidden}
 
 /* Mejoras */
-.card.e-b::before,.card.e-m::before,.card.e-g::before,.card.e-o::before{position:absolute;top:2px;right:3px;font-size:clamp(11px,calc(var(--cw)*.2),16px);filter:drop-shadow(0 1px 2px #0008);animation:bob 1.6s ease-in-out infinite}
+.card.e-b::before,.card.e-m::before,.card.e-g::before,.card.e-o::before{position:absolute;top:2px;right:2px;font-size:clamp(10px,calc(var(--cw)*.19),14px);filter:drop-shadow(0 1px 2px #0008);animation:bob 1.6s ease-in-out infinite}
 .card.e-b::before{content:"🪙"}.card.e-m::before{content:"🔥";animation-name:pulse}.card.e-g::before{content:"💎"}.card.e-o::before{content:"⭐";animation-name:spin}
 .card.e-b::after,.card.e-m::after,.card.e-g::after,.card.e-o::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fffa 50%,transparent 65%);animation:sheen 2.8s infinite;pointer-events:none}
 .card.e-b{box-shadow:inset 0 0 0 2.5px #f5c542,0 3px 7px #0007}
 .card.e-m{box-shadow:inset 0 0 0 2.5px #ef4444,0 3px 7px #0007}
 .card.e-o{box-shadow:inset 0 0 0 2.5px #fbbf24,0 0 12px #f5c542}
 .card.e-g{background:linear-gradient(135deg,#fff,#d9f7ff);animation:chroma .9s steps(2) infinite;box-shadow:-2px 0 0 #ff2d5588,2px 0 0 #22d3ee88}
-.card.back{background:var(--backbg) center/100% 100% no-repeat,#25319a;color:transparent;font-size:0;border-color:#fff5}
-.card.flip{animation:flipIn .4s ease}
-@keyframes flipIn{from{transform:rotateY(90deg)}to{transform:none}}
-.card.rv{box-shadow:inset 0 0 0 2.5px #a78bfa,0 0 12px #a78bfa}
-.card.rv::before{content:"👁️";position:absolute;top:2px;right:3px;font-size:clamp(10px,calc(var(--cw)*.18),15px)}
 
 @keyframes bob{50%{transform:translateY(-2px)}}@keyframes pulse{50%{transform:scale(1.25)}}@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes chroma{0%{text-shadow:-1.5px 0 #ff2d55,1.5px 0 #22d3ee}50%{text-shadow:1.5px 1px #ff2d55,-1.5px -1px #22d3ee}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ===== TIENDA VITRINA VISUAL (6 OBJETOS CON ARTE SVG + CANDADO CLARO + INSPECTOR) ===== */
+/* ===== TIENDA VITRINA VISUAL ===== */
 .shopwrap{height:100%;display:flex;flex-direction:column;gap:7px;min-height:0}
-.shopbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:6px 10px;flex:0 0 auto}
+.shopbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:6px 10px;flex:0 0 auto}
 .shopbar .sinfo{display:flex;align-items:center;gap:10px}
 .shopbar .smoney{font-size:clamp(16px,3.8dvh,22px);font-weight:900;color:var(--gold)}
-.shopbar .sacts{display:flex;align-items:center;gap:6px}
-.shopbar .sacts button{padding:7px 13px;font-size:clamp(12px,2.6dvh,14px)}
-.nxt{background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 3px 0 #9a3412}
+.shopbar .left-group{display:flex;align-items:center;gap:8px}
+.shopbar .right-group{display:flex;align-items:center;gap:8px;margin-left:auto}
+.shopbar button{padding:7px 13px;font-size:clamp(12px,2.6dvh,14px)}
+.nxt{background:linear-gradient(180deg,#fb923c,#ea580c);box-shadow:0 3px 0 #9a3412;padding-inline:16px !important}
 .rer{background:linear-gradient(180deg,#22c55e,#16a34a);box-shadow:0 3px 0 #15803d}
 
-/* 3 columnas x 2 filas = 6 ítems protagonistas con arte */
+/* 3 columnas x 2 filas = 6 ítems protagonistas */
 .shopgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;padding-top:10px}
-.shc{position:relative;background:linear-gradient(180deg,#24190c,#150e06);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 8px 6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:3px;min-height:0;box-shadow:0 4px 10px #0009;cursor:pointer;transition:transform .12s,border-color .15s}
+.shc{position:relative;background:linear-gradient(180deg,#24190c,#150e06);border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 8px 6px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:3px;min-height:0;box-shadow:0 4px 10px #0009;cursor:pointer;transition:transform .12s,border-color .15s;user-select:none}
 .shc:hover{transform:translateY(-2px)}
 .shc.t2{border-color:#60a5fa}.shc.t3{border-color:#c084fc;box-shadow:0 0 12px #c084fc55}.shc.pinned{border-style:dashed;border-color:var(--gold);background:linear-gradient(180deg,#2e210e,#1a1206)}
 .shc .price{position:absolute;top:-11px;left:12px;background:var(--gold);color:#1a1208;font-weight:900;border-radius:99px;padding:1px 10px;font-size:12.5px;box-shadow:0 2px 0 var(--gold-dark)}
@@ -207,13 +202,27 @@ body.cb .card.s3{color:#1d4ed8}
 .shc .lockbtn.on{background:var(--gold);color:#1a1208;border-color:var(--gold-dark)}
 
 .shc .mainrow{display:flex;align-items:center;gap:8px;width:100%;flex:1;min-height:0}
-.shc .artbox{width:clamp(44px,11dvh,64px);height:clamp(54px,13dvh,78px);flex:0 0 auto;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#0006;border:1px solid #ffffff1a;overflow:hidden}
+.shc .artbox{width:clamp(42px,10.5dvh,60px);height:clamp(52px,12.5dvh,74px);flex:0 0 auto;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#0006;border:1px solid #ffffff1a;overflow:hidden}
 .shc .artbox svg{width:88%;height:88%}
 .shc .meta{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .shc .meta b{font-size:clamp(12px,2.7dvh,15px);line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shc .pill{display:inline-block;align-self:flex-start;padding:2px 8px;border-radius:6px;font-size:clamp(10.5px,2.2dvh,12.5px);font-weight:800;background:#0009;color:var(--gold);border:1px solid #f5c54244}
+.shc .pill{display:inline-block;align-self:flex-start;padding:2px 7px;border-radius:6px;font-size:clamp(10px,2.1dvh,12px);font-weight:800;background:#0009;color:var(--gold);border:1px solid #f5c54244}
 .shc .hint{font-size:10px;color:var(--ink-muted);opacity:.8}
-.shc .buybtn{width:100%;padding:5px 8px;font-size:clamp(11.5px,2.5dvh,13.5px)}
+
+/* Explicación clara dentro de la tarjeta al mantener apretada o tocar detalle */
+.shc .expbox{
+  display:none;flex:1;width:100%;
+  background:rgba(4,12,24,.94);border:1.5px solid var(--gold);border-radius:8px;
+  padding:6px 8px;text-align:left;font-size:clamp(10.5px,2.2dvh,12.5px);line-height:1.25;color:#f8fafc;
+  overflow-y:auto;align-items:center;justify-content:center;flex-direction:column
+}
+.shc.inspect .mainrow{display:none}
+.shc.inspect .expbox{display:flex}
+
+.shc .footrow{display:flex;gap:5px;width:100%}
+.shc .buybtn{flex:1;padding:5px 8px;font-size:clamp(11.5px,2.5dvh,13px)}
+.shc .infobtn{background:#334155;padding:5px 8px;font-size:12px}
+.shc .infobtn.on{background:var(--gold);color:#1a1208}
 
 .ownbar{flex:0 0 auto;background:#1a1208;border:1.5px solid var(--border);border-radius:10px;padding:5px 8px;display:flex;align-items:center;gap:8px}
 .ownbar small{color:var(--ink-muted);font-weight:700;white-space:nowrap;font-size:11.5px}
@@ -358,45 +367,44 @@ const BOSSES=[{id:"wall",n:"El Muro",d:"objetivo ×1.5",t:1.5},{id:"eye",n:"El O
 const DV=()=>{const m=DFC().dice,r=v=>Math.round(v*m*2)/2;return{a:r(1.5),b:r(2.5),c:r(7)}};
 
 const cnt=(c,fn)=>c.sc.filter(fn).length;
-const suitJ=(n,s,t,tag)=>({n,tag,d:`+3 Multi por cada ${t} que puntúe`,c:5,f:c=>[0,3*cnt(c,x=>x.s==s),1]});
+const suitJ=(n,s,t,tag)=>({n,tag,d:`Suma +3 Multi por cada ${t} que puntúe en la jugada.`,c:5,f:c=>[0,3*cnt(c,x=>x.s==s),1]});
 const JK=[
- {n:"Joker Clásico",tag:"+4 Multi",d:"+4 Multi siempre.",c:2,f:()=>[0,4,1]},
- {n:"Cita Doble",tag:"+8 Multi · Pareja",d:"+8 Multi si jugás una pareja.",c:3,f:c=>[0,c.pr?8:0,1]},
- {n:"Joker Pícaro",tag:"+50 Fichas · Pareja",d:"+50 Fichas si jugás una pareja.",c:3,f:c=>[c.pr?50:0,0,1]},
- {n:"Dúo Dinámico",tag:"×2 Multi · Pareja",d:"Multiplica ×2 si hay una pareja.",c:6,f:c=>[0,0,c.pr?2:1]},
- {n:"Medio Joker",tag:"+20 Multi · ≤3 cartas",d:"+20 Multi si jugás 3 cartas o menos.",c:4,f:c=>[0,c.n<=3?20:0,1]},
- {n:"Estandarte",tag:"+30f / descarte",d:"+30 Fichas por cada descarte sobrante.",c:5,f:c=>[30*G.disc,0,1]},
- {n:"Cara de Póker",tag:"+30f · Figuras",d:"+30 Fichas por cada J, Q o K que puntúe.",c:4,f:c=>[30*cnt(c,x=>x.r>10&&x.r<14),0,1]},
- {n:"Club de Fans",tag:"+3m / Joker",d:"+3 Multi por cada Joker que tengas.",c:4,f:()=>[0,3*G.jokers.length,1]},
- {n:"Matemático",tag:"+8m · A,2,3,5,8",d:"+8 Multi por cada A, 2, 3, 5 u 8 que puntúe.",c:7,f:c=>[0,8*cnt(c,x=>[14,2,3,5,8].includes(x.r)),1]},
- {n:"Toro Millonario",tag:"+2f por cada $",d:"+2 Fichas por cada $ que tengas.",c:6,f:()=>[2*G.money,0,1]},
- {n:"Escalador",tag:"×1.5 · Esc/Color",d:"Multiplica ×1.5 con Escalera o Color.",c:6,f:c=>[0,0,["st","fl","sf"].includes(c.t)?1.5:1]},
+ {n:"Joker Clásico",tag:"+4 Multi",d:"Suma +4 Multi fijo en cada mano jugada.",c:2,f:()=>[0,4,1]},
+ {n:"Cita Doble",tag:"+8 Multi · Pareja",d:"Suma +8 Multi si la mano jugada contiene una Pareja.",c:3,f:c=>[0,c.pr?8:0,1]},
+ {n:"Joker Pícaro",tag:"+50 Fichas · Pareja",d:"Suma +50 Fichas si la mano jugada contiene una Pareja.",c:3,f:c=>[c.pr?50:0,0,1]},
+ {n:"Dúo Dinámico",tag:"×2 Multi · Pareja",d:"Multiplica ×2 el Multi total si hay una Pareja.",c:6,f:c=>[0,0,c.pr?2:1]},
+ {n:"Medio Joker",tag:"+20 Multi · ≤3 cartas",d:"Suma +20 Multi si jugás 3 cartas o menos.",c:4,f:c=>[0,c.n<=3?20:0,1]},
+ {n:"Estandarte",tag:"+30f / descarte",d:"Suma +30 Fichas por cada descarte que te sobre al jugar.",c:5,f:c=>[30*G.disc,0,1]},
+ {n:"Cara de Póker",tag:"+30f · Figuras",d:"Suma +30 Fichas por cada J, Q o K que puntúe.",c:4,f:c=>[30*cnt(c,x=>x.r>10&&x.r<14),0,1]},
+ {n:"Club de Fans",tag:"+3m / Joker",d:"Suma +3 Multi por cada Joker que tengas equipado.",c:4,f:()=>[0,3*G.jokers.length,1]},
+ {n:"Matemático",tag:"+8m · A,2,3,5,8",d:"Suma +8 Multi por cada A, 2, 3, 5 u 8 que puntúe.",c:7,f:c=>[0,8*cnt(c,x=>[14,2,3,5,8].includes(x.r)),1]},
+ {n:"Toro Millonario",tag:"+2f por cada $",d:"Suma +2 Fichas por cada $ que tengas en mano.",c:6,f:()=>[2*G.money,0,1]},
+ {n:"Escalador",tag:"×1.5 · Esc/Color",d:"Multiplica ×1.5 el Multi si jugás Escalera o Color.",c:6,f:c=>[0,0,["st","fl","sf"].includes(c.t)?1.5:1]},
  suitJ("Brillitos",2,"Diamante","+3m · ♦"),suitJ("Romántico",1,"Corazón","+3m · ♥"),suitJ("Pala",0,"Pica","+3m · ♠"),suitJ("Jardinero",3,"Trébol","+3m · ♣"),
- {n:"Reloj Despierto",tag:"+15m · Última mano",d:"+15 Multi en tu última mano.",c:4,f:()=>[0,G.hands==1?15:0,1]},
- {n:"Gato Dormilón",tag:"+60f · 1 carta",d:"+60 Fichas si jugás 1 sola carta.",c:3,f:c=>[c.n==1?60:0,0,1]},
- {n:"Doble Dosis",tag:"+10m · Doble pareja",d:"+10 Multi con Doble pareja.",c:4,f:c=>[0,c.t=="tp"?10:0,1]},
- {n:"Tres son Multitud",tag:"×2 · Trío/Full/Póker",d:"Multiplica ×2 con Trío, Full o Póker.",c:8,f:c=>[0,0,["tk","fh","fk"].includes(c.t)?2:1]},
- {n:"Rey Cabezón",tag:"+4m · Cada K",d:"+4 Multi por cada K que puntúe.",c:5,f:c=>[0,4*cnt(c,x=>x.r==13),1]},
- {n:"Dama Elegante",tag:"+20f · Cada Q",d:"+20 Fichas por cada Q que puntúe.",c:4,f:c=>[20*cnt(c,x=>x.r==12),0,1]},
- {n:"Joker Equipo",tag:"+2m / carta",d:"+2 Multi por cada carta que puntúe.",c:5,f:c=>[0,2*c.sc.length,1]},
- {n:"Bolsillo Lleno",tag:"+1m / $5",d:"+1 Multi por cada $5 que tengas.",c:6,f:()=>[0,Math.floor(G.money/5),1]},
- {n:"Reciclador",tag:"+20f / desc. usado",d:"+20 Fichas por cada descarte ya usado.",c:4,f:()=>[20*(G.md-G.disc),0,1]},
- {n:"Fénix Curioso",tag:"+6m / Giro",d:"+6 Multi por cada Apuesta girada esta ronda.",c:5,f:()=>[0,6*G.gu,1]},
- {n:"Coloreado",tag:"+60f · Color",d:"+60 Fichas si jugás un Color.",c:4,f:c=>[["fl","sf"].includes(c.t)?60:0,0,1]},
- {n:"Diamante Bruto",tag:"×3 · Esc. Color",d:"Multiplica ×3 con Escalera de color.",c:12,f:c=>[0,0,c.t=="sf"?3:1]}
+ {n:"Reloj Despierto",tag:"+15m · Última mano",d:"Suma +15 Multi cuando te queda solo 1 mano.",c:4,f:()=>[0,G.hands==1?15:0,1]},
+ {n:"Gato Dormilón",tag:"+60f · 1 carta",d:"Suma +60 Fichas si jugás 1 sola carta.",c:3,f:c=>[c.n==1?60:0,0,1]},
+ {n:"Doble Dosis",tag:"+10m · Doble pareja",d:"Suma +10 Multi si formás Doble pareja.",c:4,f:c=>[0,c.t=="tp"?10:0,1]},
+ {n:"Tres son Multitud",tag:"×2 · Trío/Full/Póker",d:"Multiplica ×2 el Multi con Trío, Full o Póker.",c:8,f:c=>[0,0,["tk","fh","fk"].includes(c.t)?2:1]},
+ {n:"Rey Cabezón",tag:"+4m · Cada K",d:"Suma +4 Multi por cada carta K que puntúe.",c:5,f:c=>[0,4*cnt(c,x=>x.r==13),1]},
+ {n:"Dama Elegante",tag:"+20f · Cada Q",d:"Suma +20 Fichas por cada carta Q que puntúe.",c:4,f:c=>[20*cnt(c,x=>x.r==12),0,1]},
+ {n:"Joker Equipo",tag:"+2m / carta",d:"Suma +2 Multi por cada carta que puntúe en la jugada.",c:5,f:c=>[0,2*c.sc.length,1]},
+ {n:"Bolsillo Lleno",tag:"+1m / $5",d:"Suma +1 Multi por cada $5 completos que tengas.",c:6,f:()=>[0,Math.floor(G.money/5),1]},
+ {n:"Reciclador",tag:"+20f / desc. usado",d:"Suma +20 Fichas por cada descarte ya gastado en la ronda.",c:4,f:()=>[20*(G.md-G.disc),0,1]},
+ {n:"Fénix Curioso",tag:"+8m · Apuesta ×2",d:"Suma +8 Multi por cada Apuesta Dorada activada esta ronda.",c:5,f:()=>[0,8*G.gu,1]},
+ {n:"Coloreado",tag:"+60f · Color",d:"Suma +60 Fichas si jugás un Color.",c:4,f:c=>[["fl","sf"].includes(c.t)?60:0,0,1]},
+ {n:"Diamante Bruto",tag:"×3 · Esc. Color",d:"Multiplica ×3 el Multi si jugás Escalera de color.",c:12,f:c=>[0,0,c.t=="sf"?3:1]}
 ];
 const VCH=[
- {n:"Mano Extra",tag:"+1 Mano / ronda",d:"+1 Mano por ronda (permanente).",c:10,f:()=>G.mh++},
- {n:"Descarte Extra",tag:"+1 Descarte / ronda",d:"+1 Descarte por ronda (permanente).",c:8,f:()=>G.md++},
- {n:"Mano Amplia",tag:"+1 Carta en mano",d:"+1 carta en tu mano (máx. 8).",c:9,f:()=>G.hs=Math.min(8,G.hs+1)},
- {n:"Giro Extra",tag:"+1 Giro / ronda",d:"+1 Giro de apuesta por ronda (máx. 3).",c:7,f:()=>G.maxG=Math.min(3,G.maxG+1)},
- {n:"Fábrica Cartas",tag:"+1 Carta especial",d:"Suma al mazo 1 carta mejorada al azar.",c:6,f:()=>{G.cards.push({r:2+Math.random()*13|0,s:Math.random()*4|0,id:Date.now()+Math.random(),e:Object.keys(ENH)[Math.random()*4|0]})}},
- {n:"Alcancía",tag:"+$8 al instante",d:"Te regala $8 ahora mismo.",c:3,f:()=>G.money+=8}
+ {n:"Mano Extra",tag:"+1 Mano / ronda",d:"Suma +1 mano disponible en cada ronda de forma permanente.",c:10,f:()=>G.mh++},
+ {n:"Descarte Extra",tag:"+1 Descarte / ronda",d:"Suma +1 descarte disponible en cada ronda de forma permanente.",c:8,f:()=>G.md++},
+ {n:"Mano Amplia",tag:"+1 Carta en mano",d:"Robás 1 carta más en mano cada ronda (hasta 8 cartas).",c:9,f:()=>G.hs=Math.min(8,G.hs+1)},
+ {n:"Apuesta Extra",tag:"+1 Apuesta / ronda",d:"Suma +1 carga de Apuesta Dorada ×2 por ronda (hasta 3).",c:7,f:()=>G.maxG=Math.min(3,G.maxG+1)},
+ {n:"Fábrica Cartas",tag:"+1 Carta especial",d:"Agrega 1 carta mejorada al azar directo a tu mazo.",c:6,f:()=>{G.cards.push({r:2+Math.random()*13|0,s:Math.random()*4|0,id:Date.now()+Math.random(),e:Object.keys(ENH)[Math.random()*4|0]})}},
+ {n:"Alcancía",tag:"+$8 al instante",d:"Recibís $8 en efectivo al instante.",c:3,f:()=>G.money+=8}
 ];
 const PLN={hi:"Planeta Solitario",pa:"Planeta Pareja",tp:"Planeta Doble",tk:"Planeta Trío",st:"Planeta Escalera",fl:"Planeta Color",fh:"Planeta Full",fk:"Planeta Póker",sf:"Planeta Real"};
 const PLJ={hi:"Potencia Carta alta.",pa:"Potencia Pareja.",tp:"Potencia Doble pareja.",tk:"Potencia Trío.",st:"Potencia Escalera.",fl:"Potencia Color.",fh:"Potencia Full.",fk:"Potencia Póker.",sf:"Potencia Escalera de color."};
 
-/* Arte SVG limpio para ítems de tienda y selección */
 function artSVG(it){
  if(it.k=="j"){
   const col=it.j.c<=3?"#f59e0b":it.j.c<=6?"#60a5fa":"#c084fc";
@@ -419,35 +427,35 @@ function itemPill(it){
  return it.p=="c"?"Elige 1 de 3 Planetas":it.p=="a"?"Mejora 2 cartas":it.p=="j"?"Elige 1 de 3 Jokers":it.p=="d"?"Dorso Holo":"Carta Álbum";
 }
 
-let G={},toastT=null;
+let G={},toastT=null,inspectIdx=-1,holdTimer=null;
 const $=id=>document.getElementById(id);
 function showToast(txt){
  const t=$("toast");t.textContent=txt;t.style.display="block";
- clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",3200);
+ clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",2800);
 }
 
 function newRun(){
- G={ante:1,bi:0,money:DFC().money,jokers:[],lv:{},phase:"pick",score:0,target:0,hands:0,disc:0,hand:[],deck:[],msg:"",shop:[],sel:[],played:[],rr:3,gu:0,maxG:2,hs:6,mh:4,md:3,boost:[],diceUsed:false};
+ inspectIdx=-1;
+ G={ante:1,bi:0,money:DFC().money,jokers:[],lv:{},phase:"pick",score:0,target:0,hands:0,disc:0,hand:[],deck:[],msg:"",shop:[],sel:[],played:[],rr:3,gu:0,maxG:2,betArmed:false,hs:6,mh:4,md:3,boost:[],diceUsed:false};
  for(const k in HT)G.lv[k]=0;
  G.cards=[];let id=0;for(let q=0;q<4;q++)for(let r=2;r<=14;r++)G.cards.push({r,s:q,id:id++});
  G.pickOpts=[JK[0],...pick(JK.filter(j=>j.c<=4&&j!==JK[0]),2)];render();
 }
 function startBlind(){
+ inspectIdx=-1;
  const d=G.cards.map(c=>({...c}));
  for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
- Object.assign(G,{deck:d,hand:[],sel:[],played:[],hands:G.mh,disc:G.md,gu:0,score:0,phase:"play",diceUsed:false,
+ Object.assign(G,{deck:d,hand:[],sel:[],played:[],hands:G.mh,disc:G.md,gu:0,betArmed:false,score:0,phase:"play",diceUsed:false,
   target:Math.round(ANTE[G.ante-1]*BL[G.bi][1]*tmul()/10)*10,msg:""});
  G.boss=(DFC().boss&&G.bi==2)?BOSSES[rndInt(BOSSES.length)]:null;G.used={};G.hsb=G.boss&&G.boss.id=="hook"?1:0;if(G.boss&&G.boss.t)G.target=Math.round(G.target*G.boss.t/10)*10;
  draw();render();
 }
 function draw(){
- let vis=G.hand.filter(c=>!c.down).length,nd=G.hand.filter(c=>c.down).length;
- while(vis<G.hs-(G.hsb||0)&&G.deck.length){G.hand.push(G.deck.pop());vis++}
- while(nd<2&&G.deck.length){const c=G.deck.pop();c.down=1;G.hand.push(c);nd++}
+ while(G.hand.length<G.hs-(G.hsb||0)&&G.deck.length){G.hand.push(G.deck.pop())}
  sortHand();
 }
 let sortBy="r";
-function sortHand(){G.hand.sort((a,b)=>a.down||b.down?(a.down?1:0)-(b.down?1:0):sortBy=="r"?b.r-a.r||a.s-b.s:a.s-b.s||b.r-a.r)}
+function sortHand(){G.hand.sort((a,b)=>sortBy=="r"?b.r-a.r||a.s-b.s:a.s-b.s||b.r-a.r)}
 function ev(cs){
  const m={};cs.forEach(c=>m[c.r]=(m[c.r]||0)+1);
  const g=Object.values(m).sort((a,b)=>b-a),r=cs.map(c=>c.r).sort((a,b)=>a-b);
@@ -465,26 +473,30 @@ function ev(cs){
 function calc(cs){
  const e=ev(cs),h=HT[e.t],l=G.lv[e.t];
  let ch=h[0]+l*h[2],mu=h[1]+l*h[3];
- e.sc.forEach(c=>{const v=(G.boss&&G.boss.id=="head"&&c.s==1)?0:c.rv?rvVal(c):valOf(c);ch+=v;
+ e.sc.forEach(c=>{const v=(G.boss&&G.boss.id=="head"&&c.s==1)?0:valOf(c);ch+=v;
   if(c.e=="b")ch+=30;
   if(c.e=="m")mu+=4;
   if(c.e=="g")mu*=1.5});
+ if(G.betArmed){ch+=40;mu*=2}
  const ctx={...e,n:cs.length},jb=[];
  G.jokers.forEach(j=>{const[a,b,x]=j.f(ctx);jb.push([a,b,x]);ch+=a;mu+=b;mu*=x});
  return{...e,jb,gold:e.sc.filter(c=>c.e=="o").length,ch,mu:Math.round(mu*10)/10,total:Math.round(ch*mu)};
 }
+function armBet(){
+ if(G.phase!="play")return;
+ if(G.betArmed){G.betArmed=false;sfx("select.mp3");render();return}
+ if(G.gu>=G.maxG){showToast("⚠️ Ya usaste todas las Apuestas ×2 de esta ronda");return}
+ G.betArmed=true;sfx("girar.mp3");render();
+}
 function toggle(i){
  if(G.phase!="play")return;
- const c=G.hand[i];
- if(c.down&&G.gu<G.maxG){delete c.down;c.rv=1;c.fl=1;setTimeout(()=>delete c.fl,500);G.gu++;stat("flips");sfx("girar.mp3");
-  showToast(`👁️ Apuesta revelada: vale ${rvVal(c)} fichas en esta ronda`);render();return}
  const k=G.sel.indexOf(i);
  if(k>=0)G.sel.splice(k,1);
  else if(G.sel.length<5){G.sel.push(i);sfx("select.mp3")}
  render();
 }
 function best(){
- const idx=G.hand.map((c,i)=>c.down?-1:i).filter(i=>i>=0);let bs=-1,bsel=[];
+ const idx=G.hand.map((_,i)=>i);let bs=-1,bsel=[];
  const rec=(st,cur)=>{
   if(cur.length){const t=calc(cur.map(i=>G.hand[i])).total;if(t>bs||(t==bs&&cur.length<bsel.length)){bs=t;bsel=[...cur]}}
   if(cur.length==5)return;
@@ -494,7 +506,8 @@ function best(){
 function suggest(){if(G.phase!="play")return;G.sel=best();if(G.sel.length)sfx("select.mp3");render()}
 function play(){
  if(!G.sel.length||G.hands<1||G.phase!="play")return;
- const cs=G.sel.map(i=>G.hand[i]),r=calc(cs);cs.forEach(c=>delete c.down);
+ const cs=G.sel.map(i=>G.hand[i]),r=calc(cs);
+ if(G.betArmed){G.gu++;G.betArmed=false;stat("flips")}
  sfx("colocar.mp3");if(G.boss&&G.boss.id=="eye"){if(G.used[r.t]){r.total=0;r.eye=1}G.used[r.t]=1}stat("h_"+r.t);statMax("big",r.total);G.score+=r.total;G.money+=2*r.gold;G.hands--;G.played=cs;
  G.hand=G.hand.filter((_,i)=>!G.sel.includes(i));G.sel=[];
  G.msg=`<span class="hname" style="color:${HC[r.t]}">${HT[r.t][4]}</span>${r.eye?'<div style="font-size:10px;color:#fca5a5">El Ojo: repetida (0 pts)</div>':''}<div class="strip"><span class="sb chips">FICHAS<b>${fx(r.ch)}</b></span><span>×</span><span class="sb mult">MULTI<b>${r.mu}</b></span><span>=</span><span class="sb gold">PUNTOS<b>${r.total}</b></span></div>`;
@@ -510,22 +523,22 @@ function discard(){
 }
 
 const PC={c:4,a:4,j:6,d:14,t:18},PN={c:"Sobre Cósmico",a:"Sobre Misterioso",j:"Sobre de Bufones",d:"Sobre Dorso Holo",t:"Sobre Colección"};
-const ENH={b:["Carta Gordita","+30 Fichas al puntuar."],m:["Carta Turbo","+4 Multi al puntuar."],g:["Carta de Cristal","X1.5 Multi al puntuar."],o:["Carta Ricachona","+$2 al puntuar."]};
+const ENH={b:["Carta Gordita","+30 Fichas al puntuar."],m:["Carta Turbo","+4 Multi al puntuar."],g:["Carta de Cristal","×1.5 Multi al puntuar."],o:["Carta Ricachona","+$2 al puntuar."]};
 const pick=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
 function mkPack(p){return{p,o:p=="c"?pick(Object.keys(HT),3):p=="a"?pick(Object.keys(ENH),3):pick(JK,3)}}
 function iN(it){return it.k=="j"?it.j.n:it.k=="p"?PLN[it.t]:it.k=="v"?it.v.n:PN[it.p]}
-function iD(it){return it.k=="j"?it.j.d:it.k=="v"?it.v.d:it.k=="k"&&it.p=="d"?"Revela 1 dorso holográfico.":it.k=="k"&&it.p=="t"?"Revela 1 carta coleccionable.":it.k=="p"?`${HT[it.t][4]} (Nv ${G.lv[it.t]}): +${HT[it.t][2]}f / +${HT[it.t][3]}m.`:`Elegí 1 de 3 ${it.p=="c"?"planetas":it.p=="a"?"mejoras":"jokers"}.`}
+function iD(it){return it.k=="j"?it.j.d:it.k=="v"?it.v.d:it.k=="k"&&it.p=="d"?"Revela 1 dorso holográfico para usar en tus cartas.":it.k=="k"&&it.p=="t"?"Revela 1 carta coleccionable para tu álbum.":it.k=="p"?`Sube ${HT[it.t][4]} (Nv.${G.lv[it.t]} → ${G.lv[it.t]+1}) con +${HT[it.t][2]} Fichas y +${HT[it.t][3]} Multi.`:`Abrí el sobre y elegí 1 de 3 ${it.p=="c"?"planetas":it.p=="a"?"mejoras":"jokers"}.`}
 
 function packH(){
  const P=G.pack;
  return`<div class="full">
    <h2 class="center" style="margin:0;font-size:18px">🎁 ${PN[P.p]} <small class="gold">($${G.shop[G.pack.idx].c})</small></h2>
-   <div class="pick-grid">${P.o.map((x,i)=>`<div class="item" onclick="showToast('${(P.p=="c"?PLN[x]:P.p=="a"?ENH[x][0]:x.n)}: ${(P.p=="c"?PLJ[x]:P.p=="a"?ENH[x][1]:x.d).replace(/'/g,"")}')">
+   <div class="pick-grid">${P.o.map((x,i)=>{const desc=P.p=="c"?PLJ[x]:P.p=="a"?ENH[x][1]:x.d;return`<div class="item">
      <div class="artbox">${artSVG(P.p=="c"?{k:"p",t:x}:P.p=="a"?{k:"v"}:{k:"j",j:x})}</div>
      <b>${P.p=="c"?PLN[x]:P.p=="a"?ENH[x][0]:x.n}</b>
-     <span class="pill" style="align-self:center;font-size:11px;padding:2px 7px;border-radius:6px;background:#0009;color:var(--gold)">${P.p=="c"?`Nv.${G.lv[x]} → ${G.lv[x]+1}`:P.p=="a"?ENH[x][1].replace(".",""):x.tag}</span>
-     <button class="b3" style="width:100%" ${P.p=="j"&&G.jokers.length>=5?"disabled":""} onclick="event.stopPropagation();choose(${i})">${P.p=="j"&&G.jokers.length>=5?"Lleno":"Elegir"}</button>
-   </div>`).join("")}</div>
+     <p>${desc}</p>
+     <button class="b3" style="width:100%" ${P.p=="j"&&G.jokers.length>=5?"disabled":""} onclick="choose(${i})">${P.p=="j"&&G.jokers.length>=5?"Lleno":"Elegir"}</button>
+   </div>`}).join("")}</div>
    <button class="b2" onclick="G.pack=null;render()">Volver a la tienda</button>
  </div>`;
 }
@@ -541,33 +554,57 @@ function choose(i){
 }
 function payInfo(){const d=DFC(),base=Math.max(1,Math.round(BL[G.bi][2]*d.pay)),hand=Math.round(G.hands*d.pay),it=Math.min(d.icap,Math.floor(G.money/5));return{base,hand,it,total:base+hand+it}}
 function pay(){const P=payInfo();G.money+=P.total;G.payout=P.total}
+
+function startHold(i){
+ clearTimeout(holdTimer);
+ holdTimer=setTimeout(()=>{inspectIdx=i;render()},320);
+}
+function endHold(i){
+ clearTimeout(holdTimer);
+ if(inspectIdx===i){inspectIdx=-1;render()}
+}
+function toggleInspect(i){
+ inspectIdx=(inspectIdx===i)?-1:i;
+ render();
+}
+
 function shopCard(it,i){
  const full=it.k=="j"&&G.jokers.length>=5,dis=G.money<it.c||full?"disabled":"",tier=it.k=="j"?(it.j.c<=3?"t1":it.j.c<=6?"t2":"t3"):"";
  const lab=full?"Sin espacio":it.k=="k"?(it.p=="d"||it.p=="t"?"Abrir":"Ver sobre"):"Comprar";
- return`<div role="button" tabindex="0" class="shc ${tier} ${it.k=="k"&&"dt".includes(it.p)?"hp":""} ${it.pin?"pinned":""}" onclick="showToast('${iN(it)}: ${iD(it).replace(/'/g,"")}')">
+ const isIns=inspectIdx===i;
+ return`<div class="shc ${tier} ${it.k=="k"&&"dt".includes(it.p)?"hp":""} ${it.pin?"pinned":""} ${isIns?"inspect":""}" onpointerdown="startHold(${i})" onpointerup="endHold(${i})" onpointerleave="endHold(${i})" onpointercancel="endHold(${i})">
    <span class="price">$${it.c}</span>
-   <button class="lockbtn ${it.pin?"on":""}" title="Guardar oferta para la próxima tienda" onclick="event.stopPropagation();pin(${i})">${it.pin?"🔒 Guardado":"🔓 Guardar"}</button>
+   <button class="lockbtn ${it.pin?"on":""}" title="Guardar oferta para la próxima tienda" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();pin(${i})">${it.pin?"🔒 Guardado":"🔓 Guardar"}</button>
    <div class="mainrow">
      <div class="artbox">${artSVG(it)}</div>
      <div class="meta">
        <b>${iN(it)}</b>
        <span class="pill">${itemPill(it)}</span>
-       <span class="hint">Tocá para ver detalle</span>
+       <span class="hint">Mantené apretado o tocá ⓘ</span>
      </div>
    </div>
-   <button class="b3 buybtn" ${dis} onclick="event.stopPropagation();buy(${i})">${lab}</button>
+   <div class="expbox">
+     <b style="color:var(--gold);margin-bottom:2px">${iN(it)}</b>
+     <span>${iD(it)}</span>
+   </div>
+   <div class="footrow" onpointerdown="event.stopPropagation()">
+     <button class="b3 buybtn" ${dis} onclick="event.stopPropagation();buy(${i})">${lab}</button>
+     <button class="infobtn ${isIns?"on":""}" aria-label="Ver explicación" title="Ver explicación" onclick="event.stopPropagation();toggleInspect(${i})">${isIns?"✕":"ⓘ"}</button>
+   </div>
  </div>`;
 }
 function shopH(){
  return`<div class="shopwrap">
   <header class="shopbar">
-    <div class="sinfo">
-      <span class="smoney">💰 $${G.money}</span>
-      <small style="opacity:.85">Ante ${G.ante}/8 · Siguiente: <b>${BL[(G.bi+1)%3][0]}</b></small>
-    </div>
-    <div class="sacts">
+    <div class="left-group">
+      <div class="sinfo">
+        <span class="smoney">💰 $${G.money}</span>
+        <small style="opacity:.85">Ante ${G.ante}/8 · Siguiente: <b>${BL[(G.bi+1)%3][0]}</b></small>
+      </div>
       <button class="rer" ${G.money<G.rr?"disabled":""} onclick="reroll()">🔄 Reroll ($${G.rr})</button>
       <button class="b4" ${G.diceUsed?"disabled":""} title="Tirada gratuita de dado (volvés a la tienda)" onclick="roll()">🎲 ${G.diceUsed?"Dado usado":"Dado (Gratis)"}</button>
+    </div>
+    <div class="right-group">
       <button class="nxt" onclick="next()">Siguiente ronda ▶</button>
       <button class="mbtn" aria-label="Menú" onclick="showMenu()">☰</button>
     </div>
@@ -576,9 +613,8 @@ function shopH(){
   ${G.jokers.length?`<footer class="ownbar"><small>Tus Jokers (${G.jokers.length}/5) · tocá para vender:</small><div class="oc">${jokersH(1)}</div></footer>`:""}
  </div>`;
 }
-function cash(){pay();G.phase="shop";G.rr=3;G.diceUsed=false;fillShop();render()}
+function cash(){inspectIdx=-1;pay();G.phase="shop";G.rr=3;G.diceUsed=false;fillShop();render()}
 
-/* Dado con regla limpia (2 a 6) que vuelve a la tienda sin expulsarte */
 const rndDice=()=>{const a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=4294967290);return a[0]%5+2};
 const rndInt=n=>{const a=new Uint32Array(1),lim=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n};
 const DF={1:[90,0],2:[90,-90],3:[0,0],4:[180,0],5:[90,90],6:[-90,0]};
@@ -618,6 +654,7 @@ function applyDice(o,s){
  G.boost.push({t:m});G.dice=null;G.phase="shop";showToast("🎲 "+m+" · Volviste a la tienda");render();
 }
 function fillShop(){
+ inspectIdx=-1;
  const keep=(G.shop||[]).filter(i=>i.pin),gen=[];
  pick(JK,2).forEach(j=>gen.push({k:"j",j,c:j.c+(Math.random()<.4?1:0)}));
  pick(Object.keys(HT),1).forEach(t=>gen.push({k:"p",t,c:3+(Math.random()<.5?1:0)}));
@@ -631,12 +668,12 @@ let UID=0;
 function buy(i){
  const it=G.shop[i];
  if(!it||G.money<it.c)return;
- if(it.k=="k"&&(it.p=="d"||it.p=="t")){G.money-=it.c;G.shop.splice(i,1);G.reveal=openHolo(it.p);sfx();render();return}
- if(it.k=="k"){it.o=it.o||mkPack(it.p).o;G.pack={p:it.p,o:it.o,idx:i};render();return}
+ if(it.k=="k"&&(it.p=="d"||it.p=="t")){G.money-=it.c;G.shop.splice(i,1);inspectIdx=-1;G.reveal=openHolo(it.p);sfx();render();return}
+ if(it.k=="k"){it.o=it.o||mkPack(it.p).o;inspectIdx=-1;G.pack={p:it.p,o:it.o,idx:i};render();return}
  if(it.k=="j"&&G.jokers.length>=5){showToast("⚠️ Sin espacio: vendé un joker primero");return}
  G.money-=it.c;
  if(it.k=="j")G.jokers.push({...it.j,uid:++UID});else if(it.k=="v")it.v.f();else G.lv[it.t]++;
- G.shop.splice(i,1);stat("buys");if(G.jokers.length>=5)statMax("j5",1);sfx();render();
+ G.shop.splice(i,1);inspectIdx=-1;stat("buys");if(G.jokers.length>=5)statMax("j5",1);sfx();render();
 }
 function sell(i){
  if(!G.jokers[i])return;
@@ -652,24 +689,22 @@ function next(){
 }
 const valOf=c=>(c.r>13?11:c.r>10?10:c.r)+(c.b||0);
 const fx=n=>Math.round(n*10)/10;
-const rvVal=c=>Math.round(valOf(c)*(c.r==14?25/11:2));
-const chipsOf=c=>(c.rv?rvVal(c):valOf(c))+(c.e=="b"?30:0);
+const chipsOf=c=>valOf(c)+(c.e=="b"?30:0);
 function multOf(c){const m=(c.e=="m"?4:0),t=[m?"+"+m:"",c.e=="g"?"×1.5":""].filter(Boolean).join(" ");return t?`<i class="cv m">${t}</i>`:""}
 function cardH(c,i,cls=""){
  const rk=RK[c.r]||c.r;
- if(c.down)return`<div role="button" tabindex="0" aria-label="Carta de apuesta" class="card back ${cls}" onclick="toggle(${i})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();toggle(${i})}" title="Tocá para revelar (gasta 1 Giro)">?</div>`;
  const red=(c.s==1||c.s==2)?"r":"";
- return`<div role="button" tabindex="0" aria-pressed="${G.sel.includes(i)}" aria-label="${rk} de ${SUN[c.s]}" class="card ${red} s${c.s} ${c.e?"e-"+c.e:""} ${c.fl?"flip":""} ${c.rv?"rv":""} ${cls}" ${cls=="played"?"":`onclick="toggle(${i})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();toggle(${i})}"`}><b class="cr">${rk}</b><span>${SU[c.s]}</span><i class="cv l">+${fx(chipsOf(c))}</i>${multOf(c)}</div>`;
+ return`<div role="button" tabindex="0" aria-pressed="${G.sel.includes(i)}" aria-label="${rk} de ${SUN[c.s]}" class="card ${red} s${c.s} ${c.e?"e-"+c.e:""} ${cls}" ${cls=="played"?"":`onclick="toggle(${i})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();toggle(${i})}"`}><b class="cr">${rk}</b><span>${SU[c.s]}</span><i class="cv l">+${fx(chipsOf(c))}</i>${multOf(c)}</div>`;
 }
 const jbH=(pv,i)=>{const[a,b,x]=pv&&pv.jb[i]||[0,0,1],t=[a?`+${a}f`:"",b?`+${b}m`:"",x!=1?`×${x}`:""].filter(Boolean).join(" ");return t?`<span class="jb">${t}</span>`:""};
 function jokersH(shopMode,pv){
  return G.jokers.map((j,i)=>`<div role="button" tabindex="0" class="joker" onclick="${shopMode?`sell(${i})`:`showToast('🃏 ${j.n}: ${j.d.replace(/'/g,"")}')`}">${jbH(pv,i)}<b>${j.n}</b><span class="jtag">${j.tag}</span>${shopMode?`<small class="gold">Vender $${Math.ceil(j.c/2)}</small>`:""}</div>`).join("")||"";
 }
-function pickH(){return`<div class="full"><h2 class="center" style="margin:0;font-size:19px">🃏 Elegí tu Joker inicial</h2><p class="center note">Tocá una tarjeta para ver detalle o elegí directo.</p><div class="pick-grid">${G.pickOpts.map((j,i)=>`<div class="item" onclick="showToast('🃏 ${j.n}: ${j.d.replace(/'/g,"")}')"><div class="artbox">${artSVG({k:"j",j})}</div><b>${j.n}</b><span class="pill" style="align-self:center;font-size:11px;padding:2px 8px;border-radius:6px;background:#0009;color:var(--gold)">${j.tag}</span><button class="b3" style="width:100%" onclick="event.stopPropagation();choosePick(${i})">Elegir</button></div>`).join("")}</div></div>`}
+function pickH(){return`<div class="full"><h2 class="center" style="margin:0;font-size:19px">🃏 Elegí tu Joker inicial</h2><div class="pick-grid">${G.pickOpts.map((j,i)=>`<div class="item"><div class="artbox">${artSVG({k:"j",j})}</div><b>${j.n}</b><span class="pill" style="align-self:center;font-size:11px;padding:2px 8px;border-radius:6px;background:#0009;color:var(--gold)">${j.tag}</span><p>${j.d}</p><button class="b3" style="width:100%" onclick="choosePick(${i})">Elegir</button></div>`).join("")}</div></div>`}
 function choosePick(i){G.jokers.push({...G.pickOpts[i],uid:++UID});G.pickOpts=null;sfx();startBlind()}
 function suggestDisc(){
  if(G.phase!="play")return;
- const keep=new Set(best()),cand=G.hand.map((c,i)=>({c,i})).filter(o=>!keep.has(o.i)&&!o.c.down).sort((a,b)=>a.c.r-b.c.r).slice(0,5);
+ const keep=new Set(best()),cand=G.hand.map((c,i)=>({c,i})).filter(o=>!keep.has(o.i)).sort((a,b)=>a.c.r-b.c.r).slice(0,5);
  G.sel=cand.map(o=>o.i);if(G.sel.length)sfx("select.mp3");render();
 }
 function togCB(){COL.cb=!COL.cb;saveCol();document.body.classList.toggle("cb",!!COL.cb);showToast(COL.cb?"👁️ Colores distintos por palo activados":"👁️ Colores clásicos activados");render()}
@@ -688,14 +723,10 @@ function showMenu(){
  g.style.display="flex";
 }
 
-function handParts(pv){
- const cl=(c,i)=>G.sel.includes(i)?"sel "+(c.down?"":pv.sc.includes(c)?"sc":"ns"):"",h=G.hand.map((c,i)=>[c,i]);
- return{up:h.filter(([c])=>!c.down).map(([c,i])=>cardH(c,i,cl(c,i))).join(""),dn:h.filter(([c])=>c.down).map(([c,i])=>cardH(c,i,cl(c,i))).join("")};
-}
 function render(){
  document.body.classList.toggle("lost",G.phase=="lost");document.body.classList.toggle("shop",G.phase=="shop"||G.phase=="dice"||G.phase=="pick");
  const A=$("app"),b=BL[G.bi];
- const fu=G.sel.map(i=>G.hand[i]).filter(c=>!c.down),pv=G.phase=="play"&&fu.length?calc(fu):null;
+ const fu=G.sel.map(i=>G.hand[i]).filter(Boolean),pv=G.phase=="play"&&fu.length?calc(fu):null;
 
  if(G.phase=="victory"){A.innerHTML=`<div class="full center win"><h1>🏆 ¡Has ganado la partida!</h1><p>Superaste las 8 noches y saldaste la deuda del Casino.</p><button class="b3" style="font-size:17px;padding:10px 24px" onclick="newRun()">Jugar de nuevo</button></div>`;return}
  if(G.phase=="pick"){A.innerHTML=pickH();return}
@@ -712,9 +743,10 @@ function render(){
 
  const pct=Math.min(100,G.score/G.target*100),gh=pv?Math.max(0,Math.min(100-pct,pv.total/G.target*100)):0;
  const prevH=pv?`<span class="hname" style="color:${HC[pv.t]}">${HT[pv.t][4]}</span><div class="strip"><span class="sb chips">FICHAS<b>${fx(pv.ch)}</b></span><span>×</span><span class="sb mult">MULTI<b>${pv.mu}</b></span><span>=</span><span class="sb gold">PUNTOS<b>${pv.total}</b></span></div>`:(G.msg||`<span style="opacity:.6;font-size:.85em">Tocá hasta 5 cartas</span>`);
- const hp=handParts(pv);
+ const handHtml=G.hand.map((c,i)=>{const cl=G.sel.includes(i)?"sel "+(pv.sc.includes(c)?"sc":"ns"):"";return cardH(c,i,cl)}).join("");
+ const remBets=Math.max(0,G.maxG-G.gu);
 
- A.innerHTML=`<div class="gm" style="--n:${Math.max(6,G.hand.filter(c=>!c.down).length)}">
+ A.innerHTML=`<div class="gm" style="--n:${Math.max(6,G.hand.length)}">
   <aside class="lc">
     <div class="pn blind ${G.bi==2?"boss":""}">
       <div class="bh"><span>Ante ${G.ante}/8</span><span>${b[0]}</span></div>
@@ -729,7 +761,7 @@ function render(){
       <div class="pn"><small>Manos</small><b class="chips">${G.hands}</b></div>
       <div class="pn"><small>Descartes</small><b class="mult">${G.disc}</b></div>
       <div class="pn"><small>Plata</small><b class="gold">$${G.money}</b></div>
-      <div class="pn"><small>Giro</small><b>${G.gu}/${G.maxG}</b></div>
+      <div class="pn"><small>Apuestas</small><b class="gold">${remBets}/${G.maxG}</b></div>
       <div class="pn"><small>Mazo</small><b>${G.deck.length}</b></div>
       <div class="pn"><small>Jokers</small><b>${G.jokers.length}/5</b></div>
     </div>
@@ -747,9 +779,12 @@ function render(){
     <div class="jrow">${jokersH(0,pv)||"<small style='opacity:.4;margin:auto'>Jokers (0/5)</small>"}</div>
     <div class="mrow">
       <div class="prow">${G.played.map(c=>cardH(c,0,"played")).join("")}</div>
-      ${hp.dn?`<div class="xrow" title="Cartas de apuesta: tocá para girar y duplicar fichas"><div class="xcards">${hp.dn}</div><small>Apuesta ×2</small></div>`:""}
+      <div class="betbox">
+        <small>Apuesta ronda (${remBets}/${G.maxG})</small>
+        <button class="betbtn ${G.betArmed?"armed":""}" ${!G.betArmed&&!remBets?"disabled":""} onclick="armBet()">${G.betArmed?"⚡ ARMADA (+40f ×2)":"⚡ Potenciar ×2"}</button>
+      </div>
     </div>
-    <div class="hrow">${hp.up}</div>
+    <div class="hrow">${handHtml}</div>
   </section>
  </div>${G.phase=="lost"?`<div class="lostbox"><h2>💀 Derrota</h2><button class="b2" onclick="newRun()">Reintentar</button></div>`:""}`;
 }
@@ -782,8 +817,8 @@ function showGuide(first){
  const g=$("guide");
  g.innerHTML=win(`<h2>📖 Cómo jugar</h2>
  <h3>🎯 Objetivo de la partida</h3><p>Superá 8 <b>Antes</b> (3 rondas por Ante: Ronda 1, Ronda 2 y <b>Jefe</b>). En cada ronda tenés que alcanzar los <b>Puntos objetivo</b> antes de quedarte sin manos.</p>
- <h3>🃏 Cartas, Apuesta ×2 y Puntaje</h3><p>Tenés <b>6 cartas en mano</b> para armar jugadas de póker y <b>2 cartas de Apuesta</b> boca abajo junto al centro. Cada ronda tenés <b>2 Giros</b> para dar vuelta una carta oculta y duplicar sus fichas toda la ronda.</p>
- <h3>💰 Plata y Tienda</h3><p>Al ganar una ronda cobrás <b>Plata ($)</b> por recompensa, manos sobrantes e interés. En la tienda comprás <b>Jokers</b> (sinergias pasivas), <b>Planetas</b> (suben nivel de mano), <b>Mejoras</b>, <b>Sobres</b> o tirás el <b>Dado</b> gratis y seguís comprando.</p>
+ <h3>🃏 Cartas, Potenciar ×2 y Puntaje</h3><p>Tenés <b>6 cartas en mano</b> para armar jugadas de póker. Cada ronda tenés <b>2 cargas de Potenciar ×2</b> para armar la mano y sumar <b>+40 Fichas y ×2 Multi</b> al jugarla.</p>
+ <h3>💰 Plata y Tienda</h3><p>Al ganar una ronda cobrás <b>Plata ($)</b>. En la tienda comprás <b>Jokers</b>, <b>Planetas</b>, <b>Mejoras</b>, <b>Sobres</b> o tirás el <b>Dado</b> gratis y seguís comprando. Tocá <b>Siguiente ronda ▶</b> a la derecha cuando estés listo.</p>
  `);
  g.style.display="flex";
 }
@@ -892,7 +927,7 @@ function winStats(){stat("wins");if(G.disc==G.md)stat("wnd");if(!G.gu)stat("wng"
 const MT=[
  ["wins","Ganá {n} rondas",[[3,0],[10,1],[30,2],[60,3]]],
  ["wnd","Ganá {n} rondas sin usar descartes",[[2,0],[5,1],[15,2]]],
- ["wng","Ganá {n} rondas sin usar el Giro",[[3,0],[8,1],[20,2]]],
+ ["wng","Ganá {n} rondas sin usar Apuesta ×2",[[3,0],[8,1],[20,2]]],
  ["w1h","Ganá {n} rondas usando una sola mano",[[1,1],[3,2],[8,3]]],
  ["boss","Derrotá {n} Jefes",[[1,0],[5,1],[15,2]]],
  ["runs","Ganá {n} partidas completas",[[1,2],[3,3]]],
@@ -901,7 +936,7 @@ const MT=[
  ["h_fk","Jugá {n} Pókers",[[1,1],[5,2],[15,3]]],["h_sf","Jugá {n} Escaleras de color",[[1,2],[3,3]]],
  ["big","Hacé una mano de {n} puntos",[[300,0],[2000,1],[20000,2],[200000,3]]],
  ["dice","Tirá el dado {n} veces",[[1,0],[5,1],[15,2]]],["buys","Comprá {n} cosas en la tienda",[[5,0],[25,1],[80,2]]],
- ["packs","Abrí {n} sobres holográficos",[[1,0],[5,1],[15,2]]],["flips","Girá {n} cartas con el Giro",[[5,0],[30,1],[100,2]]],
+ ["packs","Abrí {n} sobres holográficos",[[1,0],[5,1],[15,2]]],["flips","Activá Apuesta ×2 {n} veces",[[5,0],[30,1],[100,2]]],
  ["j5","Tené 5 jokers a la vez",[[1,1]]]
 ];
 const MS=MT.flatMap(([k,t,ti])=>ti.map(([n,r])=>({id:k+n,k,n,r,txt:t.replace("{n}",n)})));
@@ -939,7 +974,7 @@ function equip(s){COL.back=s;saveCol();applyBack();showCol()}
  for(let y=14;y<=128;y+=6)t+=`<path d='M5 ${y}l6 3-6 3zM95 ${y}l-6 3 6 3z' fill='#fff'/>`;
  for(let k=0;k<8;k++)f+=`<ellipse cx='50' cy='57' rx='${k%2?4:6}' ry='${k%2?11:15}' transform='rotate(${k*45} 50 72)' fill='${k%2?"#fff":"none"}' stroke='#fff' stroke-width='1.3'/>`;
  const sc=`<path d='M50 34C34 22 22 38 34 46M50 34C66 22 78 38 66 46M50 34V44' fill='none' stroke='#fff' stroke-width='1.6'/><circle cx='50' cy='46' r='2' fill='#fff'/>`;
- const svg=`<svg xmlns='http://www.w3.org/200/svg' viewBox='0 0 100 144'><rect width='100' height='144' rx='7' fill='#25319a'/><rect x='2' y='2' width='96' height='140' rx='6' fill='none' stroke='#fff' stroke-width='2'/>${t}<rect x='14' y='17' width='72' height='110' fill='none' stroke='#fff' stroke-width='1.2'/>${sc}<g transform='rotate(180 50 72)'>${sc}</g>${f}<circle cx='50' cy='72' r='8' fill='#fff'/><circle cx='50' cy='72' r='4' fill='#25319a'/><path d='M30 56v-8h8M70 56v-8h-8M30 88v8h8M70 88v8h-8' fill='none' stroke='#fff' stroke-width='1.5'/></svg>`;
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 144'><rect width='100' height='144' rx='7' fill='#25319a'/><rect x='2' y='2' width='96' height='140' rx='6' fill='none' stroke='#fff' stroke-width='2'/>${t}<rect x='14' y='17' width='72' height='110' fill='none' stroke='#fff' stroke-width='1.2'/>${sc}<g transform='rotate(180 50 72)'>${sc}</g>${f}<circle cx='50' cy='72' r='8' fill='#fff'/><circle cx='50' cy='72' r='4' fill='#25319a'/><path d='M30 56v-8h8M70 56v-8h-8M30 88v8h8M70 88v8h-8' fill='none' stroke='#fff' stroke-width='1.5'/></svg>`;
  DEFBACK=`url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,"%27")}")`;applyBack()})();
 applyVol();syncSnd();renderDif();G={phase:"intro"};
 </script>
